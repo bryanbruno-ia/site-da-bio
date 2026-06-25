@@ -1,0 +1,246 @@
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --muted:rgba(255,255,255,.72);
+  --muted2:rgba(255,255,255,.52);
+  --glass:rgba(255,255,255,.07);
+  --glass2:rgba(255,255,255,.04);
+  --stroke:rgba(255,255,255,.16);
+  --stroke2:rgba(255,255,255,.10);
+  --shadow:rgba(0,0,0,.55);
+  --blur:14px;
+
+  --cardW:min(420px, calc(100vw - 28px));
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  overflow:hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+.music-btn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.07);
+  color:rgba(255,255,255,.95);
+
+  cursor:pointer;
+  user-select:none;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+}
+
+.music-btn:hover{
+  transform: translateY(-1px);
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.32);
+}
+
+.music-btn:active{
+  transform: translateY(0px) scale(.99);
+}
+
+.music-btn__icon{
+  font-size:14px;
+  opacity:.95;
+}
+
+.music-btn__text{
+  font-size:12.5px;
+  font-weight:650;
+  letter-spacing:.15px;
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.card{
+  width:var(--cardW);
+  background:linear-gradient(180deg, var(--glass), var(--glass2));
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow:
+    0 24px 90px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.08);
+
+  transform: translateY(10px) scale(.99);
+  opacity:0;
+  animation: fadeUp .8s ease forwards;
+}
+
+.card__inner{
+  padding:22px 20px 18px;
+}
+
+.avatar{
+  display:block;
+  width:84px;
+  height:84px;
+  border-radius:999px;
+  margin:6px auto 12px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow: 0 14px 60px rgba(0,0,0,.55);
+  background:rgba(255,255,255,.04);
+  object-fit:cover;
+  transform: translateZ(0);
+}
+
+.name{
+  margin:0;
+  text-align:center;
+  font-weight:680;
+  letter-spacing:.2px;
+  font-size:20px;
+  line-height:1.2;
+}
+
+.bio{
+  margin:10px 0 14px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.55;
+}
+
+.divider{
+  height:1px;
+  width:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  margin:14px 0 16px;
+}
+
+.discord-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  text-decoration:none;
+  border-radius:16px;
+
+  padding:14px 14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.20);
+  color:rgba(255,255,255,.92);
+
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    border-color .2s ease;
+
+  user-select:none;
+}
+
+.discord-btn__icon{
+  font-size:16px;
+  opacity:.9;
+}
+
+.discord-btn__text{
+  font-weight:650;
+  letter-spacing:.2px;
+}
+
+.discord-btn:hover{
+  transform: translateY(-2px);
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.32);
+}
+
+.discord-btn:active{
+  transform: translateY(0px) scale(.99);
+}
+
+/* Fade-in + subtle shine */
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(14px) scale(.985); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* Store adm CTA */
+.store-adm{
+  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.store-adm__text{
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.4;
+  white-space:nowrap;
+}
+
+.store-adm__btn{
+  text-decoration:none;
+  color:rgba(255,255,255,.95);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:650;
+  letter-spacing:.2px;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.store-adm__btn:hover{
+  transform: translateY(-1px);
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.32);
+}
+
+.store-adm__btn:active{
+  transform: translateY(0px) scale(.99);
+}
+
+/* Mobile */
+@media (max-width: 420px){
+  .card__inner{ padding:18px 16px 14px; }
+  .avatar{ width:76px; height:76px; }
+  .name{ font-size:19px; }
+  .bio{ font-size:13px; }
+  .store-adm__text{ font-size:13px; }
+  .discord-btn{ padding:13px 12px; border-radius:15px; }
+  .store-adm__btn{ padding:8px 12px; }
+
+  .music-btn{ top:10px; right:10px; padding:7px 9px; }
+  .music-btn__text{ display:none; }
+}
+

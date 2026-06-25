@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pyter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <audio id="bgm" preload="auto" loop>
+    <source src="https://s31.aconvert.com/convert/p3r68-cdx67/pt5i7-2i0gj.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">
+    <span class="music-btn__icon" aria-hidden="true">⏵</span>
+    <span class="music-btn__text">Clica</span>
+  </button>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="Discord profile">
+      <div class="card__inner">
+     <img
+      class="avatar"
+      src="https://i.pinimg.com/736x/4d/75/1d/4d751d6336f3f18bb1494562af83cc3a.jpg"
+      alt="Discord avatar"
+      referrerpolicy="no-referrer"
+      loading="eager"
+      />
+
+        <h1 class="name" id="discordName">Pyter</h1>
+        <p class="bio" id="bio">Web devolper 💻</p>
+        <p class="bio" id="bio">“A maior das violências é aquela que fazemos contra nós mesmos.”</p>
+        <div class="store-adm">
+          <span class="store-adm__text">Melhor adm da</span>
+          <a
+            class="store-adm__btn"
+            id="storeAdmBtn"
+            href="https://discord.gg/sv2seH6mQw"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Vanity Store 🔴</a
+          >
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <a
+          class="discord-btn"
+          id="discordBtn"
+          href="https://discord.com/users/1420559722251026563"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="discord-btn__icon" aria-hidden="true">⌁</span>
+          <span class="discord-btn__text">Perfil</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
